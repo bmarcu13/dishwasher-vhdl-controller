@@ -1,0 +1,30 @@
+# Vivado project output directories
+.Xil/
+/*.cache/
+/*.gen/
+/*.hw/
+/*.ip_user_files/
+/*.runs/
+/*.sim/
+xsim.dir/
+
+# Logs, simulator output, and temporary files
+*.jou
+*.log
+*.str
+*.wdb
+*.vcd
+*.vpd
+*.pb
+*.pid
+*.swp
+*~
+
+# Local tooling and workspace settings
+/.agents/
+/.aws/
+/.codex/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
