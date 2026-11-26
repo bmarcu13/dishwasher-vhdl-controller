@@ -2,7 +2,7 @@
 
 This project implements a dishwasher program selector in VHDL. It combines an input-driven state machine with a synchronous preset ROM and a 10-bit parameter register. The implemented sequence covers program selection and  ROM-to-register transfer attempt. The final state has no wash-cycle logic.
 
-Originally developed in 2024 as part of the Computer Architecture course at the Technical University of Cluj-Napoca. Published on GitHub in November 2026 for portfolio purposes.
+Originally developed in 2023 as part of the Digital Systems Design course at the Technical University of Cluj-Napoca. Published on GitHub in November 2026 for portfolio purposes.
 
 ## RTL architecture
 
