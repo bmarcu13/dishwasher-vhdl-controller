@@ -1,6 +1,6 @@
 # Dishwasher Controller in VHDL
 
-This university digital design project implements a dishwasher program selector in VHDL. It combines an input-driven state machine with a synchronous preset ROM and a 10-bit parameter register. The implemented sequence covers program selection and a ROM-to-register transfer attempt. The final state has no wash-cycle logic.
+This project implements a dishwasher program selector in VHDL. It combines an input-driven state machine with a synchronous preset ROM and a 10-bit parameter register. The implemented sequence covers program selection and  ROM-to-register transfer attempt. The final state has no wash-cycle logic.
 
 ## RTL architecture
 
@@ -48,11 +48,3 @@ Proiect_PSN_Vivado.srcs/
   sources_1/new/                             VHDL design sources
   sim_1/new/                                 VHDL testbenches
 ```
-
-## Open, build, and simulate in Vivado
-
-The project was saved with Xilinx Vivado 2022.2, uses the bundled XSim simulator, and targets `xc7k70tfbv676-1` (Kintex-7). The VHDL uses IEEE `std_logic_1164` and `numeric_std`. The configured design has no external IP dependencies. The `constrs_1` set is empty and no board is selected.
-
-1. In Vivado 2022.2 with Kintex-7 device support, choose **Open Project** and select `Proiect_PSN_Vivado.xpr`. Source entries resolve relative to the `.srcs` directory. The project header retains the original Windows save path.
-2. With `circuit_testbench` selected as the default simulation top, choose **Run Simulation → Run Behavioral Simulation**. Inspect the first 120 ns of stimulus. Use `uc_testbench` as the simulation top to inspect the standalone state transitions. [Vivado Logic Simulation User Guide](https://docs.amd.com/r/2022.2-English/ug900-vivado-logic-simulation/Using-Simulation-Settings)
-3. For a build, keep `Circuit` as the design top. Use **Open Elaborated Design** to inspect its hierarchy, then use **Run Synthesis** and **Run Implementation** in the Flow Navigator. `Circuit` has no top-level outputs, so synthesis can optimize away the internal logic. A board-ready design would require pin and timing constraints. [Vivado IDE User Guide](https://docs.amd.com/r/2022.2-English/ug893-vivado-ide/Running-RTL-Analysis-Synthesis-Implementation-and-Bitstream-Generation)
