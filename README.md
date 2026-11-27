@@ -13,11 +13,9 @@ Originally developed in 2023 as part of the Digital Systems Design course at the
 | `ROM` | Stores five fixed 10-bit presets. Reads a 3-bit address on the rising edge of `CLK`. The word at address 2 contains two `X` bits. |
 | `RAM` | Implements a single 10-bit register initialized to zero. It captures `DIN` when `WE` is high at a rising clock edge and updates `DOUT` on every rising edge. Its `RST` port is unused. |
 
-`Memory` is an alternate ROM/RAM wrapper outside the `Circuit` hierarchy. It maps a ROM output to its own `ROM_DATA_BUS` input and has two drivers on `RAM_DIN`.
-
 ## State and timing behavior
 
-Asserting `RST` sends `ControlUnit` to state 0. The process runs on events on `RST`, `PAUSE`, `SL`, `SR`, and `OK`. It has no clock-edge condition and does not read `PAUSE`. The selections use wrapping indices, and the controller has no elapsed-time counters.
+Asserting `RST` sends `ControlUnit` to state 0, the initial state.
 
 | State | Selection and transition |
 | --- | --- |
@@ -30,8 +28,6 @@ Asserting `RST` sends `ControlUnit` to state 0. The process runs on events on `R
 | 6 · Extra rinse selection | The implemented modulo-one selection evaluates to zero. Confirmation enters state 7. |
 | 7 · End of selection | There is no state-specific action. Reset returns the controller to state 0. |
 
-Preset confirmation schedules `ROM_ADDR` after 2 ns and the current `ROM_DATA_BUS` value on `RAM_DIN` after 5 ns. The code assigns `RAM_WE` high immediately and low after 10 ns. Since the ROM reads on a clock edge and the right-hand side of the `RAM_DIN` assignment is evaluated at confirmation, the value scheduled for `RAM_DIN` can be from the previous address. Manual confirmations advance the state without writing parameters to RAM.
-
 ## Simulation sources
 
 | Simulation top | Stimulus |
@@ -40,7 +36,7 @@ Preset confirmation schedules `ROM_ADDR` after 2 ns and the current `ROM_DATA_BU
 | `uc_testbench` | Drives reset, two `SR` pulses, and preset confirmation in `ControlUnit`. Inspect `DBG_STATE` for state transitions and `ROM_ADDR` for the confirmed preset. |
 | `tb_rom` | Reads all five ROM addresses and writes an all-ones word to RAM. Inspect `ROM_DATA_BUS` and `RAM_DOUT` in the waveform. |
 
-The VHDL benches provide stimulus for waveform inspection and contain no assertions.
+The VHDL benches provide stimulus for waveform inspection.
 
 ## Repository layout
 
