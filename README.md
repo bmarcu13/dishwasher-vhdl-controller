@@ -37,8 +37,8 @@ Preset confirmation schedules `ROM_ADDR` after 2 ns and the current `ROM_DATA_BU
 | Simulation top | Stimulus |
 | --- | --- |
 | `circuit_testbench` | Drives the integrated design with a 2 ns clock period, reset, two `SL` pulses, and preset confirmation. Inspect `DBG_STATE`, `ROM_ADDR`, `ROM_DATA_BUS`, and the RAM signals inside `Circuit`. |
-| `uc_testbench` | Exercises the control unit with reset, two `SR` pulses, and preset confirmation. Its clock generator is commented out and its memory data inputs are undriven. |
-| `tb_rom` | Attempts to exercise ROM reads and a RAM write. Its ROM instance maps a nonexistent `RST` port, and its RAM component declaration omits the RAM entity's `RST` input. The ROM port mismatch blocks this bench. |
+| `uc_testbench` | Drives reset, two `SR` pulses, and preset confirmation in `ControlUnit`. Inspect `DBG_STATE` for state transitions and `ROM_ADDR` for the confirmed preset. |
+| `tb_rom` | Reads all five ROM addresses and writes an all-ones word to RAM. Inspect `ROM_DATA_BUS` and `RAM_DOUT` in the waveform. |
 
 The VHDL benches provide stimulus for waveform inspection and contain no assertions.
 
